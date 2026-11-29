@@ -251,18 +251,10 @@ details p{color:var(--mut);padding-bottom:17px;font-size:15px}
 details[open] p{animation:fd .35s var(--ease)}
 @keyframes fd{from{opacity:0;transform:translateY(-6px)}}
 
-footer{background:var(--ink);padding:28px 0 104px;color:#c3cbe0;font-size:12.5px;text-align:center}
+footer{background:var(--ink);padding:28px 0 36px;color:#c3cbe0;font-size:12.5px;text-align:center}
 footer b{color:#fff}
 footer p{margin:5px 0}
 
-/* barra fixa */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(10px);border-top:3px solid var(--blue);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .35s var(--ease)}
-.sticky.on{transform:none}
-.sticky .p{flex:none;line-height:1.1}
-.sticky .p s{display:block;font-size:12px;color:var(--mut)}
-.sticky .p b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;color:var(--green)}
-.sticky .btn{min-height:50px;font-size:15.5px;padding:12px 14px;box-shadow:0 3px 0 var(--red2)}
-@media(min-width:720px){.sticky{justify-content:center}.sticky .btn{max-width:340px}}
 
 /* animações de entrada */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
@@ -504,11 +496,6 @@ footer p{margin:5px 0}
  </div>
 </footer>
 
-<div class="sticky" id="sticky">
- <div class="p"><s>R$ 38,90</s><b>R$ 14,90</b></div>
- <a href="#oferta" class="btn">Quero meu acesso <svg><use href="#ar"/></svg></a>
-</div>
-
 <script>
 /* ===== CONFIG ===== */
 const CONFIG={
@@ -543,14 +530,6 @@ const CONFIG={
   rv.forEach(el=>io.observe(el));
  }else rv.forEach(el=>el.classList.add('in'));
 
- // barra fixa: aparece depois do topo e some na oferta
- const st=document.getElementById('sticky'),hero=document.querySelector('.hero'),of=document.getElementById('oferta');
- let pastHero=false,atOffer=false;
- const upd=()=>st.classList.toggle('on',pastHero&&!atOffer);
- if('IntersectionObserver' in window){
-  new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting;upd()}).observe(hero);
-  new IntersectionObserver(([e])=>{atOffer=e.isIntersecting;upd()},{threshold:.15}).observe(of);
- }
 
  // depoimentos: duplica a fila para o scroll infinito
  const tr=document.getElementById('track');
