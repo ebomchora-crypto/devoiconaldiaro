@@ -126,6 +126,8 @@ h2 .y{text-shadow:0 0 30px #ffd21f55}
 .price .by{display:block;font-size:13.5px;color:var(--mut);margin-top:4px;font-weight:600;letter-spacing:.04em}
 .pending{display:none;background:#7c2d12;color:#fff;border-radius:8px;padding:10px;font-size:13px;margin:10px 0;font-weight:600}
 .is-preview .pending{display:block}.is-preview .price{display:none}
+.deliver{margin-top:14px;font-size:13.5px;color:var(--mut)}
+.deliver b{color:var(--txt)}
 .guar{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:24px;text-align:left}
 .guar .s{flex:none;width:68px;height:68px;border-radius:50%;border:2px solid var(--y);box-shadow:var(--glow),inset 0 0 18px #ffd21f33;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;color:var(--y);line-height:1}
 .guar .s b{font-size:28px}.guar .s span{font-size:9px;letter-spacing:.14em}
@@ -179,7 +181,7 @@ footer p{margin:5px 0}
    <li><em>📖</em>Gosta de contar histórias curtas e curiosas</li>
    <li><em>📋</em>Prefere um passo a passo pronto, pra copiar e colar</li>
   </ul>
-  <p class="not">Não é pra quem espera ganho garantido de visualizações ou dinheiro, nem pra quem não vai usar o Claude Code.</p>
+  <p class="not">Não é pra quem espera ganho garantido de visualizações ou dinheiro, nem pra quem não vai usar o Claude.</p>
  </div>
 </section>
 
@@ -188,7 +190,7 @@ footer p{margin:5px 0}
   <span class="eyebrow">O passo a passo</span>
   <h2>Do zero ao Short em <span class="y">4 cenas</span></h2>
   <div class="scenes">
-   <div class="scene"><div class="no">1</div><div><h3>Instale a skill</h3><p>Anexe o arquivo no chat do Claude Code.</p></div></div>
+   <div class="scene"><div class="no">1</div><div><h3>Instale a skill</h3><p>Anexe o arquivo no chat do Claude.</p></div></div>
    <div class="scene"><div class="no">2</div><div><h3>Escreva a história</h3><p>Use a fórmula de 4 partes.</p></div></div>
    <div class="scene"><div class="no">3</div><div><h3>Cole o pedido</h3><p>O Claude cria as cenas, o cenário e os bonecos.</p></div></div>
    <div class="scene"><div class="no">4</div><div><h3>Confira e conserte</h3><p>Peça os ajustes e revise cada cena.</p></div></div>
@@ -226,11 +228,10 @@ footer p{margin:5px 0}
   <span class="eyebrow">Antes de comprar</span>
   <h2>O que você <span class="y">precisa</span></h2>
   <ul class="need">
-   <li><div><b>Claude Code</b> e um plano com acesso à ferramenta. <span>O Claude é pago à parte e não está incluído neste produto.</span></div></li>
+   <li><div><b>Uma assinatura do Claude.</b> <span>Contratada por você, à parte, direto com a Anthropic.</span></div></li>
    <li><div>Computador com internet.</div></li>
    <li><div>Uma história curta pra contar.</div></li>
   </ul>
-  <p class="small" style="margin-top:12px">Consumo do plano: o guia relata cerca de 15% a 20% do limite semanal na primeira produção e cerca de 8% depois de algumas. Varia conforme plano, vídeo e correções.</p>
  </div>
 </section>
 
@@ -249,8 +250,9 @@ footer p{margin:5px 0}
   <div class="pending">PRÉVIA: defina o link de compra no bloco CONFIG</div>
   <div class="price" id="priceBox"><span class="big" id="priceTo"></span><span class="by" id="priceBy"></span></div>
   <a href="#" class="btn" id="buyBtn">Quero criar meus Shorts 3D</a>
+  <p class="deliver">📲 Pix com <b>copia e cola</b> · acesso por <b style="white-space:nowrap">WhatsApp e e‑mail</b> após o pagamento</p>
   <div class="guar"><div class="s"><b>7</b><span>DIAS</span></div><p><b>Garantia de 7 dias</b>Não gostou? Você pede o reembolso total em até 7 dias a partir da compra.</p></div>
-  <p class="small" style="margin-top:16px">🔒 Pagamento seguro · Acesso após a confirmação do pagamento</p>
+  <p class="small" style="margin-top:16px">🔒 Pagamento seguro</p>
  </div>
 </section>
 
@@ -258,7 +260,7 @@ footer p{margin:5px 0}
  <div class="wrap">
   <h2 class="center">Perguntas <span class="y">frequentes</span></h2>
   <details><summary>Preciso saber 3D ou editar vídeo?</summary><p>Não. O guia foi feito pra não precisar de Blender nem de programa de edição separado. O Claude monta as cenas, o cenário e os bonecos, e você revisa.</p></details>
-  <details><summary>Preciso pagar pelo Claude?</summary><p>Sim. Você precisa do Claude Code e de um plano com acesso à ferramenta, contratado por você direto com a Anthropic. Não está incluído neste produto.</p></details>
+  <details><summary>Preciso de uma assinatura do Claude?</summary><p>Sim. Você usa o Claude para criar os vídeos, e a assinatura é contratada por você direto com a Anthropic. Ela não está incluída no valor do guia.</p></details>
   <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias, a partir da compra, para pedir o reembolso total pela plataforma de pagamento.</p></details>
   <details><summary>Vocês garantem visualizações ou ganhos?</summary><p>Não. O produto ensina o processo de produção. Resultados dependem do seu conteúdo, da sua constância e das regras de cada plataforma.</p></details>
   <div style="margin-top:30px"><a href="#oferta" class="btn">Quero criar meus Shorts 3D</a></div>
@@ -268,7 +270,7 @@ footer p{margin:5px 0}
 <footer>
  <div class="wrap">
   <p><b>Shorts 3D Academy — Método Junin do Grau</b></p>
-  <p>Produto independente. Não é afiliado, patrocinado nem endossado pela Anthropic ou pelo Google. Claude e Claude Code são marcas da Anthropic. YouTube é marca do Google. Não há garantia de visualizações, seguidores ou ganhos.</p>
+  <p>Produto independente. Não é afiliado, patrocinado nem endossado pela Anthropic ou pelo Google. Claude é marca da Anthropic. YouTube é marca do Google. Não há garantia de visualizações, seguidores ou ganhos.</p>
  </div>
 </footer>
 
