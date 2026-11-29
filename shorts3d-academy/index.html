@@ -126,6 +126,16 @@ h2 .y{text-shadow:0 0 30px #ffd21f55}
 .price .by{display:block;font-size:13.5px;color:var(--mut);margin-top:4px;font-weight:600;letter-spacing:.04em}
 .pending{display:none;background:#7c2d12;color:#fff;border-radius:8px;padding:10px;font-size:13px;margin:10px 0;font-weight:600}
 .is-preview .pending{display:block}.is-preview .price{display:none}
+.bon{margin:26px auto 0;max-width:430px;text-align:left}
+.bon h3{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:19px;text-align:center;color:var(--y);text-shadow:var(--glow);margin-bottom:12px}
+.bon ul{list-style:none;display:grid;gap:0}
+.bon li{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:11px 0;border-top:1px solid #ffffff1f;font-size:15.5px;font-weight:600}
+.bon li:last-child{border-bottom:1px solid #ffffff1f}
+.bon li em{font-style:normal;color:var(--mut);font-size:13px;font-weight:500;display:block;margin-top:2px}
+.bon li s{color:var(--mut);font-size:13.5px;white-space:nowrap;display:block;text-align:right}
+.bon li i{font-style:normal;color:var(--y);font-weight:900;font-size:14px;white-space:nowrap;display:block;text-align:right}
+.bon .tot{margin-top:12px;text-align:center;font-size:14px;color:var(--mut)}
+.bon .tot b{color:var(--txt)}
 .deliver{margin-top:14px;font-size:13.5px;color:var(--mut)}
 .deliver b{color:var(--txt)}
 .guar{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:24px;text-align:left}
@@ -247,6 +257,15 @@ footer p{margin:5px 0}
    <li>Como criar seu personagem 3D</li>
    <li>Como revisar e consertar</li>
   </ul>
+  <div class="bon">
+   <h3>+ 3 BÔNUS GRÁTIS</h3>
+   <ul>
+    <li><span>Banco de 30 Ganchos “Frase Absurda”<em>30 histórias prontas na fórmula</em></span><span><s>R$ 27</s><i>GRÁTIS</i></span></li>
+    <li><span>Kit de Conserto<em>15 pedidos prontos + checklist</em></span><span><s>R$ 19</s><i>GRÁTIS</i></span></li>
+    <li><span>Ficha do Personagem + Planner de 30 dias<em>Identidade do canal e rotina</em></span><span><s>R$ 17</s><i>GRÁTIS</i></span></li>
+   </ul>
+   <p class="tot">Valor de referência dos bônus: <s>R$ 63</s> · <b>incluídos na sua compra</b></p>
+  </div>
   <div class="pending">PRÉVIA: defina o link de compra no bloco CONFIG</div>
   <div class="price" id="priceBox"><span class="big" id="priceTo"></span><span class="by" id="priceBy"></span></div>
   <a href="#" class="btn" id="buyBtn">Quero criar meus Shorts 3D</a>
