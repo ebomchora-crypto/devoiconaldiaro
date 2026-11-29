@@ -1,5 +1,7 @@
 {
   "redirects": [
-    { "source": "/shorts3d-academy/:path*", "destination": "/", "permanent": false }
+    { "source": "/shorts3d-academy", "destination": "/", "permanent": false },
+    { "source": "/shorts3d-academy/", "destination": "/", "permanent": false },
+    { "source": "/shorts3d-academy/(.*)", "destination": "/", "permanent": false }
   ]
 }
