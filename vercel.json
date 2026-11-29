@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/shorts3d-academy/:path*", "destination": "/", "permanent": false }
+  ]
+}
