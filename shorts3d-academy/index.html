@@ -256,6 +256,34 @@ footer b{color:#fff}
 footer p{margin:5px 0}
 
 
+
+/* animações do hero */
+.h1a{font-size:clamp(38px,11vw,64px);margin:18px 0 16px;text-wrap:balance}
+.h1a .w{display:inline-block;animation:wup .7s var(--ease) both;animation-delay:calc(.08s * var(--i) + .1s)}
+@keyframes wup{from{opacity:0;transform:translateY(.5em) rotate(4deg)}}
+.td{display:inline-block;animation:wobble 3.2s ease-in-out 1.4s infinite}
+@keyframes wobble{0%,70%,100%{transform:rotate(0) scale(1)}76%{transform:rotate(-8deg) scale(1.12)}84%{transform:rotate(6deg) scale(1.08)}92%{transform:rotate(-2deg)}}
+.h1a .hl{background:linear-gradient(var(--sun),var(--sun)) 0 88%/0% 34% no-repeat;animation:hlg .7s var(--ease) 1s forwards}
+@keyframes hlg{to{background-size:100% 34%}}
+.pill .nw{position:relative}
+.pill .nw::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:2px solid var(--green);animation:ring 2s ease-out infinite}
+@keyframes ring{from{opacity:.8;transform:scale(.9)}to{opacity:0;transform:scale(1.5)}}
+.pulse.in{animation:pls 2.6s ease-in-out 1.6s infinite}
+@keyframes pls{0%,100%{box-shadow:0 4px 0 var(--red2),0 0 0 0 #e5392b55}50%{box-shadow:0 4px 0 var(--red2),0 0 0 12px #e5392b00}}
+.cloud.c2{left:auto;right:30%;top:22%;width:60px;height:18px;opacity:.75;animation-duration:18s;animation-direction:reverse}
+.spk{position:absolute;left:var(--x);top:var(--y);z-index:3;width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 2.8s ease-in-out infinite;animation-delay:var(--t)}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.caps{position:absolute;inset:0;z-index:2}
+.caps .cap{opacity:0;animation:capc 9s infinite}
+.caps .cap:nth-child(2){animation-delay:3s}.caps .cap:nth-child(3){animation-delay:6s}
+@keyframes capc{0%{opacity:0;transform:translateY(8px)}5%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-6px)}}
+.phone .side .lk{background:#ffffff40;color:#fff;font-style:normal;font-size:12px;line-height:22px;text-align:center;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25);color:var(--red)}30%{transform:scale(1)}}
+.hrt{position:absolute;right:9%;bottom:30%;z-index:3;color:var(--red);font-size:13px;opacity:0;animation:hup 3.4s ease-out infinite;animation-delay:var(--h)}
+@keyframes hup{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(-14px,-90px) scale(1.2)}}
+.pop{animation:popin .6s cubic-bezier(.3,1.6,.5,1) var(--p) both,bob 5s ease-in-out calc(var(--p) + .6s) infinite}
+@keyframes popin{from{opacity:0;transform:scale(.4)}}
+
 /* animações de entrada */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
@@ -265,6 +293,9 @@ footer p{margin:5px 0}
  html{scroll-behavior:auto}
  .js .rv{opacity:1;transform:none}
  .js .fmbar:not(.in) span{transform:none}
+ .caps .cap:first-child{opacity:1}
+ .h1a .hl{background-size:100% 34%}
+ .spk,.hrt{display:none}
  .marq{overflow-x:auto}
 }
 </style>
@@ -283,31 +314,31 @@ footer p{margin:5px 0}
 <header class="hero">
  <div class="hin">
   <div class="htxt">
-   <span class="pill rv"><i>Novo</i>Método Junin do Grau</span>
-   <h1 class="rv" style="--d:.06s">Crie Shorts animados em <span class="r">3D</span> com <span class="hl">IA</span></h1>
-   <p class="lead rv" style="--d:.12s">Sem Blender e sem saber 3D. Com o Claude, um pedido pronto vira o Short inteiro. Sem ele, o guia ensina a fazer <b>de graça</b>, com ferramentas gratuitas.</p>
-   <div class="anchor rv" style="--d:.18s"><s>R$ 38,90</s><b>R$ 14,90</b><span>Preço de lançamento</span></div>
-   <a href="#oferta" class="btn rv" style="--d:.24s">Quero criar meus Shorts 3D <svg><use href="#ar"/></svg></a>
-   <div class="trust rv" style="--d:.3s">
+   <span class="pill rv"><i class="nw">Novo</i>Método Junin do Grau</span>
+   <h1 class="h1a"><span class="w" style="--i:0">Crie</span> <span class="w" style="--i:1">Shorts</span> <span class="w" style="--i:2">animados</span> <span class="w" style="--i:3">em</span> <span class="w" style="--i:4"><span class="r td">3D</span></span> <span class="w" style="--i:5">com</span> <span class="w" style="--i:6"><span class="hl">IA</span></span></h1>
+   <p class="lead rv" style="--d:.4s">Sem Blender e sem saber 3D. Com o Claude, um pedido pronto vira o Short inteiro. Sem ele, o guia ensina a fazer <b>de graça</b>, com ferramentas gratuitas.</p>
+   <a href="#oferta" class="btn rv pulse" style="--d:.5s">Quero criar meus Shorts 3D <svg><use href="#ar"/></svg></a>
+   <div class="trust rv" style="--d:.6s">
     <span><svg><use href="#ok"/></svg>Acesso <b>imediato</b> no e‑mail</span>
     <span><svg><use href="#ok"/></svg><b>7 dias</b> de garantia</span>
     <span><svg><use href="#ok"/></svg>Pix <b>copia e cola</b></span>
    </div>
   </div>
   <div class="stage rv" style="--d:.15s" aria-hidden="true">
-   <div class="sunb"></div><div class="cloud"></div>
+   <div class="sunb"></div><div class="cloud"></div><div class="cloud c2"></div>
+   <i class="spk" style="--x:14%;--y:10%;--t:0s"></i><i class="spk" style="--x:88%;--y:36%;--t:.8s"></i><i class="spk" style="--x:46%;--y:4%;--t:1.6s"></i><i class="spk" style="--x:8%;--y:58%;--t:2.2s"></i>
    <div class="book"><img src="img/poster.webp" width="900" height="984" alt=""></div>
    <div class="phone"><div class="scr">
     <div class="notch"></div>
     <img src="img/junin.webp" width="640" height="640" alt="">
     <div class="shade"></div>
-    <div class="cap">Ele trocou um <em>clipe</em> por uma <em>casa</em></div>
-    <div class="side"><i></i><i></i><i></i></div>
+    <div class="caps"><div class="cap">Ele trocou um <em>clipe</em> por uma <em>casa</em></div><div class="cap">A ponte caiu com <em>soldados</em> marchando</div><div class="cap">O <em>refri</em> que era vendido como <em>remédio</em></div></div>
+    <div class="side"><i class="lk">♥</i><i></i><i></i></div><span class="hrt" style="--h:0s">♥</span><span class="hrt" style="--h:1.1s">♥</span><span class="hrt" style="--h:2.3s">♥</span>
     <div class="ch">@seucanal</div>
     <div class="prog"></div>
    </div></div>
-   <div class="sticker s1"><b>+10 mil</b>histórias prontas</div>
-   <div class="sticker s2"><b>+3 mil</b>personagens</div>
+   <div class="sticker s1 pop" style="--p:.9s"><b>+10 mil</b>histórias prontas</div>
+   <div class="sticker s2 pop" style="--p:1.2s"><b>+3 mil</b>personagens</div>
   </div>
  </div>
 </header>
