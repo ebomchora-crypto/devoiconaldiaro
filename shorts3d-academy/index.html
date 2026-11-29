@@ -4,95 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Shorts 3D Academy — Método Junin do Grau</title>
-<meta name="description" content="Aprenda a criar Shorts animados em 3D com o Claude, sem Blender e sem programa de edição separado. Passo a passo do Método Junin do Grau.">
+<meta name="description" content="Aprenda a criar Shorts animados em 3D com o Claude, sem Blender e sem programa de edição separado. Guia, skill pronta e 5 bônus.">
 <meta name="theme-color" content="#07070c">
 <meta property="og:title" content="Shorts 3D Academy — Método Junin do Grau">
 <meta property="og:description" content="Crie Shorts animados em 3D com o Claude, sem Blender e sem programa de edição separado.">
 <meta property="og:image" content="img/banner.webp">
+<link rel="preload" as="image" href="img/junin.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--bg:#07070c;--bg2:#0e0e17;--line:#23232f;--txt:#f6f6fa;--mut:#a3a3b8;--y:#ffd21f;--y2:#ffb300;--r:#e11d2e;--g:#2fd36b;--glow:0 0 28px #ffd21f66;--ink:#1a1200}
+:root{--bg:#07070c;--bg2:#0e0e17;--line:#23232f;--txt:#f6f6fa;--mut:#a3a3b8;--y:#ffd21f;--y2:#ffb300;--r:#e11d2e;--g:#2fd36b;--glow:0 0 28px #ffd21f66;--ink:#1a1200;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
-body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
-.wrap{width:100%;max-width:540px;margin:0 auto;padding:0 22px;position:relative}
-section{position:relative;padding:54px 0;overflow:hidden}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:0 20px;position:relative}
+section{position:relative;padding:56px 0;overflow:hidden}
+.alt{background:var(--bg2)}
 .y{color:var(--y)}
 .disp{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.015em;line-height:1.02}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--y);margin-bottom:12px}
 .eyebrow::before{content:"";width:26px;height:2px;background:var(--y);box-shadow:var(--glow)}
-h2{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(30px,8.6vw,40px);line-height:1.02;letter-spacing:-.015em;margin-bottom:18px}
+h2{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(28px,8.4vw,40px);line-height:1.04;letter-spacing:-.015em;margin-bottom:18px;text-wrap:balance}
 h2 .y{text-shadow:0 0 30px #ffd21f55}
 .lead{color:var(--mut);font-size:16.5px}
 .center{text-align:center}
 .small{font-size:12.5px;color:var(--mut)}
 
 /* botão */
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;padding:16px 22px;border:0;border-radius:14px;cursor:pointer;text-decoration:none;font-family:'Inter',sans-serif;font-weight:800;font-size:16.5px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:var(--ink);background:linear-gradient(180deg,#ffe063,var(--y) 45%,var(--y2));box-shadow:0 6px 0 #a87300,0 0 34px #ffc80066;text-align:center;position:relative;top:0;overflow:hidden}
-.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
-@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
-.btn:active{top:4px;box-shadow:0 2px 0 #a87300,0 0 24px #ffc80055}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;padding:16px 18px;border:0;border-radius:14px;cursor:pointer;text-decoration:none;font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(14.5px,4.3vw,16.5px);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:var(--ink);background:linear-gradient(180deg,#ffe063,var(--y) 45%,var(--y2));box-shadow:0 6px 0 #a87300,0 0 34px #ffc80066;text-align:center;position:relative;top:0;overflow:hidden;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #a87300,0 0 46px #ffc80088}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a87300,0 0 24px #ffc80055}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn .arr{transition:transform .2s var(--ease)}.btn:hover .arr{transform:translateX(4px)}
 .preview{background:#7c2d12;color:#fff;text-align:center;font-size:12px;font-weight:600;padding:7px 12px}
 
 /* topo */
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 22px;max-width:540px;margin:0 auto;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;max-width:1080px;margin:0 auto;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .bar b{display:flex;align-items:center;gap:8px}
 .bar b::before{content:"▶";display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:var(--r);color:#fff;font-size:10px}
 .bar span{color:var(--mut);letter-spacing:.08em;font-size:10px}
 @media(max-width:380px){.bar span{display:none}}
-.hero{background:radial-gradient(520px 360px at 50% 46%,#ffd21f26,transparent 65%),radial-gradient(420px 300px at 0% 0%,#e11d2e30,transparent 60%),var(--bg);padding-bottom:42px;overflow:hidden}
-.hero h1{font-size:clamp(40px,12.4vw,58px);margin:8px 0 14px}
-.hero h1 .three{color:transparent;-webkit-text-stroke:2px var(--y);text-shadow:0 0 34px #ffd21f88;display:inline-block;transform:skew(-4deg)}
-.hero .lead{margin-bottom:22px;max-width:430px}
-.proof{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:14px;font-size:13px;font-weight:600;color:var(--mut)}
-.proof b{color:var(--txt)}
 
-/* visor de câmera */
-.vf{position:relative;margin:46px auto 0;width:min(86%,330px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
-.vf .ring{position:absolute;inset:8%;border-radius:50%;background:conic-gradient(from 200deg,var(--y),#ff9d00,var(--r),var(--y));filter:blur(22px);opacity:.55}
-.vf img{position:relative;width:78%;border-radius:50%;border:5px solid var(--y);box-shadow:0 0 0 6px #07070c,0 0 40px #ffd21f88,0 20px 50px #000a}
-.vf i{position:absolute;width:30px;height:30px;border-color:var(--y);border-style:solid;border-width:0;filter:drop-shadow(0 0 6px #ffd21f)}
-.vf i:nth-of-type(1){left:0;top:0;border-left-width:3px;border-top-width:3px}
-.vf i:nth-of-type(2){right:0;top:0;border-right-width:3px;border-top-width:3px}
-.vf i:nth-of-type(3){left:0;bottom:0;border-left-width:3px;border-bottom-width:3px}
-.vf i:nth-of-type(4){right:0;bottom:0;border-right-width:3px;border-bottom-width:3px}
-.vf .rec{position:absolute;left:8px;top:-26px;font-size:11.5px;font-weight:800;letter-spacing:.14em;display:flex;align-items:center;gap:6px}
-.vf .rec::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--r);box-shadow:0 0 10px var(--r);animation:blink 1.2s steps(2) infinite}
-@keyframes blink{50%{opacity:.2}}
-.vf .tc{position:absolute;right:8px;top:-26px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--mut);font-variant-numeric:tabular-nums}
+/* hero */
+.hero{background:radial-gradient(560px 380px at 50% 70%,#ffd21f24,transparent 65%),radial-gradient(420px 300px at 0% 0%,#e11d2e30,transparent 60%),var(--bg);padding:10px 0 46px;overflow:hidden}
+.hero .hin{max-width:1080px;margin:0 auto;padding:0 20px;display:grid;gap:30px;align-items:center}
+.hero .txt{text-align:center;max-width:560px;margin:0 auto}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;border:1px solid #ffd21f55;background:#ffd21f14;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--y)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{font-size:clamp(36px,11.2vw,60px);margin:16px 0 14px;text-wrap:balance}
+.hero h1 .three{color:transparent;-webkit-text-stroke:2px var(--y);text-shadow:0 0 34px #ffd21f88;display:inline-block;transform:skew(-4deg)}
+.hero .lead{margin:0 auto 20px;max-width:440px}
+.anchor{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.anchor s{color:var(--mut);font-size:17px;font-weight:600;text-decoration-color:var(--r);text-decoration-thickness:2px}
+.anchor b{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:34px;line-height:1;color:var(--y);text-shadow:0 0 26px #ffd21f77}
+.anchor span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--r);color:#fff;padding:3px 8px;border-radius:6px;align-self:center}
+.trust{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:16px;font-size:13px;font-weight:600;color:var(--mut)}
+.trust span{white-space:nowrap}
+.trust b{color:var(--txt)}
+
+/* mockup */
+.mock{position:relative;width:min(100%,380px);height:430px;margin:0 auto}
+.mock .glow{position:absolute;left:50%;top:52%;width:320px;height:320px;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(from 200deg,var(--y),#ff9d00,var(--r),var(--y));filter:blur(46px);opacity:.38}
+.book{position:absolute;left:2%;top:46px;width:56%;aspect-ratio:900/984;border-radius:6px 10px 10px 6px;overflow:hidden;transform:rotate(-8deg);box-shadow:-6px 0 0 #2a2410,-10px 2px 0 #f1e7c6,-12px 3px 0 #2a2410,0 26px 50px #000c;animation:bob 6s ease-in-out infinite -2s}
+.book img{width:100%;height:100%;object-fit:cover}
+.book::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0006,transparent 9%,transparent 92%,#0004)}
+.phone{position:absolute;right:4%;top:0;width:52%;aspect-ratio:9/19;border-radius:30px;padding:8px;background:linear-gradient(145deg,#2a2a36,#0c0c12);box-shadow:0 0 0 1.5px #3a3a48,0 30px 60px #000d,0 0 50px #ffd21f33;animation:bob 6s ease-in-out infinite}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:23px;overflow:hidden;background:#59b7f0}
+.phone .scr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.08);animation:kb 9s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.2) translateY(-3%)}}
+.phone .notch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:34%;height:15px;border-radius:10px;background:#0c0c12;z-index:3}
+.phone .shade{position:absolute;inset:0;background:linear-gradient(transparent 50%,#000b);z-index:1}
+.phone .cap{position:absolute;left:7%;right:21%;top:58%;z-index:2;text-align:center;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(11px,3.4vw,14px);line-height:1.15;color:#fff;text-shadow:0 2px 0 #000,0 0 12px #000}
+.phone .cap em{font-style:inherit;color:var(--y)}
+.phone .ch{position:absolute;left:9%;bottom:9%;z-index:2;font-size:10px;font-weight:700;display:flex;align-items:center;gap:5px}
+.phone .ch::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--y) url(img/junin.webp) center/cover}
+.phone .side{position:absolute;right:6%;bottom:16%;z-index:2;display:grid;gap:10px;justify-items:center}
+.phone .side i{width:24px;height:24px;border-radius:50%;background:#ffffff2e;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+.phone .prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff40;z-index:2}
+.phone .prog::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--r);animation:prog 8s linear infinite}
+@keyframes prog{to{width:100%}}
+.phone .rec{position:absolute;top:28px;left:10%;z-index:2;font-size:9px;font-weight:800;letter-spacing:.12em;display:flex;align-items:center;gap:4px;background:#0008;padding:3px 6px;border-radius:5px}
+.phone .rec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--r);box-shadow:0 0 8px var(--r);animation:blink 1.2s steps(2) infinite}
+.chip{position:absolute;z-index:4;display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:12px;background:#12121bf2;border:1px solid #ffd21f55;box-shadow:0 10px 30px #000a,0 0 18px #ffd21f22;font-size:11.5px;font-weight:700;line-height:1.15;white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.chip b{display:block;color:var(--y);font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:15px}
+.chip.c1{left:0;bottom:62px;animation-delay:-1s}
+.chip.c2{right:0;bottom:6px;animation-delay:-3s}
+.chip.c3{left:6%;top:0;animation-delay:-2s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(max-width:360px){.mock{height:380px}.chip{font-size:10.5px;padding:7px 9px}.chip b{font-size:13.5px}}
+@media(min-width:960px){
+ .hero{padding:30px 0 70px}
+ .hero .hin{grid-template-columns:1.05fr .95fr;gap:40px}
+ .hero .txt{text-align:left;margin:0}
+ .hero .lead{margin-left:0}
+ .anchor,.trust{justify-content:flex-start}
+ .hero .btn{max-width:460px}
+ .mock{height:500px;width:420px}
+}
 
 /* faixa de rolo */
-.reel{height:22px;background:repeating-linear-gradient(90deg,#14141f 0 14px,transparent 14px 22px),#0a0a12;border-block:1px solid var(--line);position:relative}
-.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#2a2a3a 0 10px,transparent 10px 22px)}
+.reel{height:22px;background:repeating-linear-gradient(90deg,#14141f 0 14px,transparent 14px 22px),#0a0a12;border-block:1px solid var(--line);position:relative;overflow:hidden}
+.reel::before,.reel::after{content:"";position:absolute;left:-44px;right:0;height:5px;background:repeating-linear-gradient(90deg,#2a2a3a 0 10px,transparent 10px 22px);animation:roll 2.4s linear infinite}
 .reel::before{top:3px}.reel::after{bottom:3px}
+@keyframes roll{to{transform:translateX(44px)}}
 
 /* para quem */
-.for{margin-top:6px}
-.for li{list-style:none;display:flex;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);font-size:19px;font-weight:700;line-height:1.28}
+.for li{list-style:none;display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:clamp(16.5px,4.8vw,19px);font-weight:700;line-height:1.28}
 .for li:last-child{border-bottom:0}
-.for em{flex:none;font-style:normal;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px;background:linear-gradient(145deg,#ffd21f2e,#ffd21f0a);border:1px solid #ffd21f55;box-shadow:inset 0 0 14px #ffd21f22}
+.for em,.get em{flex:none;font-style:normal;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(145deg,#ffd21f2e,#ffd21f0a);border:1px solid #ffd21f55;box-shadow:inset 0 0 14px #ffd21f22}
 .not{margin-top:20px;font-size:14px;color:var(--mut);padding-left:14px;border-left:3px solid var(--r)}
 
 /* cenas */
-.scenes{margin-top:8px}
-.scene{position:relative;display:grid;grid-template-columns:78px 1fr;gap:6px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.scene{display:grid;grid-template-columns:70px 1fr;gap:6px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
 .scene:last-child{border-bottom:0}
-.scene .no{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:62px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--y);text-shadow:0 0 22px #ffd21f55}
-.scene h3{font-size:20px;font-weight:800;line-height:1.2}
+.scene .no{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:58px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--y);text-shadow:0 0 22px #ffd21f55}
+.scene h3{font-size:19px;font-weight:800;line-height:1.2}
 .scene p{font-size:14.5px;color:var(--mut);margin-top:3px}
 
 /* fórmula */
-.fmbar{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;margin:6px 0 14px}
-.fmbar span{height:10px;border-radius:3px}
+.fmbar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0 14px}
+.fmbar span{height:10px;border-radius:3px;transform-origin:left;transition:transform .7s var(--ease)}
+.js .fmbar:not(.in) span{transform:scaleX(0)}
 .fmbar span:nth-child(1){background:var(--r);box-shadow:0 0 14px #e11d2e99}
-.fmbar span:nth-child(2){background:var(--y2);box-shadow:0 0 14px #ffb30099}
-.fmbar span:nth-child(3){background:var(--g);box-shadow:0 0 14px #2fd36b88}
-.fmbar span:nth-child(4){background:#5b8cff;box-shadow:0 0 14px #5b8cff88}
+.fmbar span:nth-child(2){background:var(--y2);box-shadow:0 0 14px #ffb30099;transition-delay:.15s}
+.fmbar span:nth-child(3){background:var(--g);box-shadow:0 0 14px #2fd36b88;transition-delay:.3s}
+.fmbar span:nth-child(4){background:#5b8cff;box-shadow:0 0 14px #5b8cff88;transition-delay:.45s}
 .fmmeta{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--mut);margin-bottom:18px;text-transform:uppercase}
-.fm li{list-style:none;display:flex;gap:14px;align-items:baseline;padding:11px 0}
+.fm li{list-style:none;display:flex;gap:14px;align-items:baseline;padding:10px 0}
 .fm b{flex:none;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:22px;width:36px}
 .fm li:nth-child(1) b{color:var(--r)}.fm li:nth-child(2) b{color:var(--y2)}.fm li:nth-child(3) b{color:var(--g)}.fm li:nth-child(4) b{color:#5b8cff}
 .fm strong{font-size:19px;font-weight:800;text-transform:uppercase;font-family:'Montserrat',sans-serif;font-style:italic;letter-spacing:-.01em}
@@ -101,7 +145,7 @@ h2 .y{text-shadow:0 0 30px #ffd21f55}
 
 /* personagem */
 .chars{position:relative;margin:6px auto 0;padding:14px}
-.chars img{width:100%;border-radius:6px;position:relative;box-shadow:0 0 0 1px #ffd21f55,0 0 40px #ffd21f22}
+.chars img{width:100%;border-radius:6px;box-shadow:0 0 0 1px #ffd21f55,0 0 40px #ffd21f22}
 .chars i{position:absolute;width:28px;height:28px;border-color:var(--y);border-style:solid;border-width:0;filter:drop-shadow(0 0 6px #ffd21f)}
 .chars i:nth-of-type(1){left:0;top:0;border-left-width:3px;border-top-width:3px}
 .chars i:nth-of-type(2){right:0;top:0;border-right-width:3px;border-top-width:3px}
@@ -109,34 +153,67 @@ h2 .y{text-shadow:0 0 30px #ffd21f55}
 .chars i:nth-of-type(4){right:0;bottom:0;border-right-width:3px;border-bottom-width:3px}
 .chars .cap{position:absolute;left:22px;bottom:22px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:#07070ccc;padding:4px 8px;border-radius:4px;color:var(--y)}
 
+/* o que recebe */
+.get{list-style:none}
+.get li{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.get li:last-child{border-bottom:0}
+.get h3{font-size:16.5px;font-weight:800;line-height:1.25}
+.get p{font-size:13.5px;color:var(--mut);margin-top:2px}
+.get .fmt{margin-left:auto;flex:none;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+.get .bn em{background:linear-gradient(145deg,#2fd36b2e,#2fd36b0a);border-color:#2fd36b66;box-shadow:inset 0 0 14px #2fd36b22}
+.get .bn h3 small{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;color:#04210f;background:var(--g);padding:2px 6px;border-radius:5px;margin-right:6px;vertical-align:2px}
+.howt{margin-top:38px;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:22px;margin-bottom:6px}
+.how{counter-reset:h}
+.how li{list-style:none;position:relative;padding:12px 0 12px 46px;font-size:15px;color:var(--mut)}
+.how li b{color:var(--txt);display:block;font-size:16px}
+.how li::before{counter-increment:h;content:counter(h);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--y);color:var(--ink);font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:var(--glow)}
+.how li:not(:last-child)::after{content:"";position:absolute;left:15px;top:48px;bottom:-8px;width:2px;background:linear-gradient(#ffd21f88,#ffd21f11)}
+
 /* precisa */
 .need li{list-style:none;display:flex;gap:12px;padding:10px 0;font-size:16.5px;font-weight:600}
 .need li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--g);color:#04210f;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .need li span{font-weight:400;color:var(--mut)}
 
+/* depoimentos */
+.dps{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 18px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}
+.dps::-webkit-scrollbar{display:none}
+.dps figure{flex:0 0 min(82%,360px);scroll-snap-align:center;border-radius:16px;overflow:hidden;border:1px solid #ffffff1c;box-shadow:0 16px 40px #000a;background:#000}
+.dps img{width:100%}
+.dpnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+.dpnav button{width:44px;height:44px;border-radius:50%;border:1px solid #ffd21f66;background:#ffd21f12;color:var(--y);font-size:18px;font-weight:900;cursor:pointer;transition:background .2s}
+.dpnav button:hover{background:#ffd21f2e}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#ffffff30;transition:all .3s var(--ease)}
+.dots i.on{width:20px;border-radius:4px;background:var(--y);box-shadow:var(--glow)}
+
 /* oferta */
 .offer{background:radial-gradient(560px 420px at 50% 30%,#ffd21f30,transparent 70%),linear-gradient(#07070c,#0d0b02 60%,#07070c);padding:64px 0 60px;border-block:1px solid #ffd21f33}
-.offer h2{font-size:clamp(26px,7.6vw,34px);margin-bottom:6px}
-.offer .sub{color:var(--mut);font-size:15px;margin-bottom:6px}
-.inc{list-style:none;text-align:left;display:inline-block;margin:20px auto 6px;display:grid;gap:11px}
-.inc li{font-size:16.5px;font-weight:600;display:flex;gap:10px}
+.offer h2{font-size:clamp(25px,7.4vw,34px);margin-bottom:6px}
+.offer .sub{color:var(--mut);font-size:15px}
+.inc{list-style:none;text-align:left;max-width:430px;margin:20px auto 0;display:grid;gap:10px}
+.inc li{font-size:16px;font-weight:600;display:flex;gap:10px}
 .inc li::before{content:"✓";color:var(--y);font-weight:900;text-shadow:var(--glow)}
-.price{margin:22px 0 22px;text-align:center}
-.price .big{display:block;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:clamp(66px,20vw,84px);line-height:1;color:var(--y);text-shadow:0 0 40px #ffd21f77}
+.bon{margin:24px auto 0;max-width:430px;text-align:left}
+.bon h3{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:19px;text-align:center;color:var(--y);text-shadow:var(--glow);margin-bottom:10px}
+.bon ul{list-style:none}
+.bon li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #ffffff1f;font-size:15px;font-weight:600;line-height:1.3}
+.bon li:last-child{border-bottom:1px solid #ffffff1f}
+.bon li em{font-style:normal;color:var(--mut);font-size:12.5px;font-weight:500;display:block;margin-top:2px}
+.bon li>span:last-child{flex:none;text-align:right}
+.bon li s{color:var(--mut);font-size:13px;white-space:nowrap;display:block}
+.bon li i{font-style:normal;color:var(--g);font-weight:900;font-size:13.5px;white-space:nowrap;display:block}
+.pbox{margin:26px auto 0;max-width:430px;border:1px solid #ffd21f55;border-radius:18px;padding:22px 18px 20px;background:linear-gradient(#ffd21f10,#ffd21f04);box-shadow:0 0 50px #ffd21f18}
+.pbox .btn{font-size:clamp(13px,3.9vw,16.5px);padding:16px 12px;gap:8px}
+@media(max-width:380px){.pbox{padding:20px 12px 18px}}
+.pbox .from{font-size:15px;color:var(--mut);font-weight:600}
+.pbox .from s{text-decoration-color:var(--r);text-decoration-thickness:2px}
+.pbox .off{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:800;letter-spacing:.08em;background:var(--r);color:#fff;padding:3px 8px;border-radius:6px;vertical-align:2px}
+.price{margin:8px 0 18px;text-align:center}
+.price .big{display:block;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:clamp(50px,15.5vw,80px);line-height:1;white-space:nowrap;color:var(--y);text-shadow:0 0 40px #ffd21f77}
 .price .by{display:block;font-size:13.5px;color:var(--mut);margin-top:4px;font-weight:600;letter-spacing:.04em}
 .pending{display:none;background:#7c2d12;color:#fff;border-radius:8px;padding:10px;font-size:13px;margin:10px 0;font-weight:600}
 .is-preview .pending{display:block}.is-preview .price{display:none}
-.bon{margin:26px auto 0;max-width:430px;text-align:left}
-.bon h3{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:19px;text-align:center;color:var(--y);text-shadow:var(--glow);margin-bottom:12px}
-.bon ul{list-style:none;display:grid;gap:0}
-.bon li{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:11px 0;border-top:1px solid #ffffff1f;font-size:15.5px;font-weight:600}
-.bon li:last-child{border-bottom:1px solid #ffffff1f}
-.bon li em{font-style:normal;color:var(--mut);font-size:13px;font-weight:500;display:block;margin-top:2px}
-.bon li s{color:var(--mut);font-size:13.5px;white-space:nowrap;display:block;text-align:right}
-.bon li i{font-style:normal;color:var(--y);font-weight:900;font-size:14px;white-space:nowrap;display:block;text-align:right}
-.bon .tot{margin-top:12px;text-align:center;font-size:14px;color:var(--mut)}
-.bon .tot b{color:var(--txt)}
-.deliver{margin-top:14px;font-size:13.5px;color:var(--mut)}
+.deliver{margin-top:16px;font-size:13.5px;color:var(--mut);line-height:1.5}
 .deliver b{color:var(--txt)}
 .guar{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:24px;text-align:left}
 .guar .s{flex:none;width:68px;height:68px;border-radius:50%;border:2px solid var(--y);box-shadow:var(--glow),inset 0 0 18px #ffd21f33;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;color:var(--y);line-height:1}
@@ -145,17 +222,37 @@ h2 .y{text-shadow:0 0 30px #ffd21f55}
 .guar p b{color:var(--txt);display:block;font-size:15px}
 
 /* faq */
-details{border-bottom:1px solid var(--line);padding:17px 0}
-summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:17px 0}
 summary::-webkit-details-marker{display:none}
-summary::after{content:'+';color:var(--y);font-size:28px;line-height:1;font-weight:300;text-shadow:var(--glow)}
-details[open] summary::after{content:'–'}
-details p{color:var(--mut);margin-top:9px;font-size:14.5px}
+summary::after{content:'+';flex:none;color:var(--y);font-size:28px;line-height:1;font-weight:300;text-shadow:var(--glow);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);padding-bottom:17px;font-size:14.5px}
+details[open] p{animation:fd .35s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(-6px)}}
 
-footer{padding:26px 0 36px;color:var(--mut);font-size:11.5px;text-align:center;border-top:1px solid var(--line)}
+footer{padding:26px 0 100px;color:var(--mut);font-size:11.5px;text-align:center;border-top:1px solid var(--line)}
 footer p{margin:5px 0}
-@media(prefers-reduced-motion:reduce){.btn::after,.vf .rec::before{animation:none}html{scroll-behavior:auto}}
-@media(min-width:720px){.wrap{max-width:580px}}
+
+/* barra fixa */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#07070cee;backdrop-filter:blur(10px);border-top:1px solid #ffd21f33;display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .35s var(--ease)}
+.sticky.on{transform:none}
+.sticky .p{flex:none;line-height:1.1}
+.sticky .p s{display:block;font-size:11.5px;color:var(--mut)}
+.sticky .p b{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:22px;color:var(--y)}
+.sticky .btn{min-height:50px;font-size:14px;padding:12px 14px;box-shadow:0 4px 0 #a87300,0 0 24px #ffc80055}
+@media(min-width:720px){.sticky{justify-content:center}.sticky .btn{max-width:360px}}
+
+/* animações de entrada */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ .js .rv{opacity:1;transform:none}
+ .js .fmbar:not(.in) span{transform:none}
+}
 </style>
 </head>
 <body>
@@ -165,16 +262,31 @@ footer p{margin:5px 0}
 <div class="bar"><b>Shorts 3D Academy</b><span>Método Junin do Grau</span></div>
 
 <header class="hero">
- <div class="wrap center">
-  <h1 class="disp">Crie <span class="y">Shorts animados</span> em <span class="three">3D</span> com o Claude</h1>
-  <p class="lead" style="margin-inline:auto">Sem Blender. Sem programa de edição. Seu personagem, suas histórias, seus Shorts.</p>
-  <a href="#oferta" class="btn">Quero criar meus Shorts 3D</a>
-  <div class="proof"><span><b>R$ 14,90</b> pagamento único</span><span>·</span><span><b>7 dias</b> de garantia</span></div>
-  <div class="vf">
-   <div class="ring"></div>
-   <img src="img/junin.webp" width="640" height="640" alt="Junin, o personagem 3D do método">
-   <i></i><i></i><i></i><i></i>
-   <span class="rec">REC</span><span class="tc">00:20</span>
+ <div class="hin">
+  <div class="txt">
+   <span class="tag rv"><i></i>Oferta de lançamento</span>
+   <h1 class="disp rv" style="--d:.08s">Crie <span class="y">Shorts animados</span> em <span class="three">3D</span> com o Claude</h1>
+   <p class="lead rv" style="--d:.16s">Sem Blender e sem programa de edição. Você cola o pedido pronto, o Claude monta as cenas e os bonecos, e você revisa.</p>
+   <div class="anchor rv" style="--d:.22s"><s>R$ 38,90</s><b>R$ 14,90</b><span>Promoção</span></div>
+   <a href="#oferta" class="btn rv" style="--d:.28s">Quero criar meus Shorts 3D <span class="arr">→</span></a>
+   <div class="trust rv" style="--d:.34s"><span>⚡ Acesso <b>imediato</b> no e‑mail</span><span>🛡️ <b>7 dias</b> de garantia</span><span>💳 <b>Pix</b> copia e cola</span></div>
+  </div>
+  <div class="mock rv" style="--d:.2s" aria-hidden="true">
+   <div class="glow"></div>
+   <div class="book"><img src="img/poster.webp" width="900" height="984" alt=""></div>
+   <div class="phone"><div class="scr">
+    <div class="notch"></div>
+    <img src="img/junin.webp" width="640" height="640" alt="">
+    <div class="shade"></div>
+    <span class="rec">REC</span>
+    <div class="cap">Ele trocou um <em>clipe</em> por uma <em>casa</em></div>
+    <div class="side"><i>❤</i><i>💬</i><i>↗</i></div>
+    <div class="ch">@seucanal</div>
+    <div class="prog"></div>
+   </div></div>
+   <div class="chip c3">📄<span><b>Guia + skill</b>pronta pra colar</span></div>
+   <div class="chip c1">📚<span><b>+10 mil</b>histórias</span></div>
+   <div class="chip c2">🧍<span><b>+3 mil</b>personagens</span></div>
   </div>
  </div>
 </header>
@@ -183,106 +295,159 @@ footer p{margin:5px 0}
 
 <section>
  <div class="wrap">
-  <span class="eyebrow">Para quem foi feito</span>
-  <h2>É pra <span class="y">você</span> que…</h2>
+  <span class="eyebrow rv">Para quem foi feito</span>
+  <h2 class="rv">É pra <span class="y">você</span> que…</h2>
   <ul class="for">
-   <li><em>🎬</em>Quer criar Shorts animados e não sabe 3D</li>
-   <li><em>🧍</em>Quer um personagem seu, com cara de canal</li>
-   <li><em>📖</em>Gosta de contar histórias curtas e curiosas</li>
-   <li><em>📋</em>Prefere um passo a passo pronto, pra copiar e colar</li>
+   <li class="rv"><em>🎬</em>Quer criar Shorts animados e não sabe 3D</li>
+   <li class="rv"><em>🙈</em>Quer um canal sem precisar mostrar o rosto</li>
+   <li class="rv"><em>🧍</em>Quer um personagem seu, com cara de canal</li>
+   <li class="rv"><em>📋</em>Prefere um passo a passo pronto, pra copiar e colar</li>
   </ul>
-  <p class="not">Não é pra quem espera ganho garantido de visualizações ou dinheiro, nem pra quem não vai usar o Claude.</p>
+  <p class="not rv">Não é pra quem espera ganho garantido de visualizações ou dinheiro, nem pra quem não vai usar o Claude.</p>
  </div>
 </section>
 
-<section style="background:var(--bg2)">
+<section class="alt">
  <div class="wrap">
-  <span class="eyebrow">O passo a passo</span>
-  <h2>Do zero ao Short em <span class="y">4 cenas</span></h2>
-  <div class="scenes">
-   <div class="scene"><div class="no">1</div><div><h3>Instale a skill</h3><p>Anexe o arquivo no chat do Claude.</p></div></div>
-   <div class="scene"><div class="no">2</div><div><h3>Escreva a história</h3><p>Use a fórmula de 4 partes.</p></div></div>
-   <div class="scene"><div class="no">3</div><div><h3>Cole o pedido</h3><p>O Claude cria as cenas, o cenário e os bonecos.</p></div></div>
-   <div class="scene"><div class="no">4</div><div><h3>Confira e conserte</h3><p>Peça os ajustes e revise cada cena.</p></div></div>
+  <span class="eyebrow rv">O passo a passo</span>
+  <h2 class="rv">Do zero ao Short em <span class="y">4 cenas</span></h2>
+  <div>
+   <div class="scene rv"><div class="no">1</div><div><h3>Instale a skill</h3><p>Anexe o arquivo no chat do Claude e cole o comando.</p></div></div>
+   <div class="scene rv"><div class="no">2</div><div><h3>Escolha a história</h3><p>Pegue uma das histórias prontas ou escreva a sua na fórmula.</p></div></div>
+   <div class="scene rv"><div class="no">3</div><div><h3>Cole o pedido</h3><p>O Claude divide em cenas, monta o cenário e cria os bonecos.</p></div></div>
+   <div class="scene rv"><div class="no">4</div><div><h3>Confira e conserte</h3><p>Use os pedidos de conserto e revise cada cena.</p></div></div>
   </div>
  </div>
 </section>
 
 <section>
  <div class="wrap">
-  <span class="eyebrow">A fórmula da história</span>
-  <h2>Toda história <span class="y">prende</span> assim</h2>
+  <span class="eyebrow rv">A fórmula da história</span>
+  <h2 class="rv">Toda história <span class="y">prende</span> assim</h2>
   <div class="fmbar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="fmmeta"><span>Início</span><span>Short de ~20s</span><span>Fim</span></div>
   <ol class="fm">
-   <li><b>01</b><strong>Frase absurda<small>Curiosidade já no primeiro segundo.</small></strong></li>
-   <li><b>02</b><strong>Alguém ri<small>Alguém duvida do protagonista.</small></strong></li>
-   <li><b>03</b><strong>A virada<small>O fato surpreendente que muda a história.</small></strong></li>
-   <li><b>04</b><strong>Final irônico<small>Uma frase pra ficar na cabeça.</small></strong></li>
+   <li class="rv"><b>01</b><strong>Frase absurda<small>Curiosidade já no primeiro segundo.</small></strong></li>
+   <li class="rv"><b>02</b><strong>Alguém ri<small>Alguém duvida do protagonista.</small></strong></li>
+   <li class="rv"><b>03</b><strong>A virada<small>O fato surpreendente que muda a história.</small></strong></li>
+   <li class="rv"><b>04</b><strong>Final irônico<small>Uma frase pra ficar na cabeça.</small></strong></li>
   </ol>
-  <p class="note">Vem com 3 histórias prontas: o clipe que virou casa, a ponte que caiu e o refrigerante vendido como remédio. As falas são dramatizações.</p>
+  <p class="note rv">Exemplo: “Um cara trocou um clipe de papel por uma casa.” As falas dos personagens são dramatizações.</p>
  </div>
 </section>
 
-<section style="background:var(--bg2)">
+<section class="alt">
  <div class="wrap">
-  <span class="eyebrow">Identidade do canal</span>
-  <h2>O <span class="y">seu</span> personagem em 3D</h2>
-  <p class="lead" style="margin-bottom:18px">Peça ao Claude e receba ele de frente, de lado e de costas. Igual em todos os vídeos.</p>
-  <div class="chars"><img src="img/turn1.webp" width="1100" height="618" loading="lazy" alt="Personagem Junin em 3D de frente, de lado e de costas"><i></i><i></i><i></i><i></i><span class="cap">Frente · Lado · Costas</span></div>
+  <span class="eyebrow rv">Identidade do canal</span>
+  <h2 class="rv">O <span class="y">seu</span> personagem em 3D</h2>
+  <p class="lead rv" style="margin-bottom:18px">Peça ao Claude e receba ele de frente, de lado e de costas. Igual em todos os vídeos.</p>
+  <div class="chars rv"><img src="img/turn1.webp" width="1100" height="618" loading="lazy" alt="Personagem Junin em 3D de frente, de lado e de costas"><i></i><i></i><i></i><i></i><span class="cap">Frente · Lado · Costas</span></div>
  </div>
 </section>
 
-<section>
+<section id="recebe">
  <div class="wrap">
-  <span class="eyebrow">Antes de comprar</span>
-  <h2>O que você <span class="y">precisa</span></h2>
-  <ul class="need">
-   <li><div><b>Uma assinatura do Claude.</b> <span>Contratada por você, à parte, direto com a Anthropic.</span></div></li>
-   <li><div>Computador com internet.</div></li>
-   <li><div>Uma história curta pra contar.</div></li>
+  <span class="eyebrow rv">Tudo o que chega pra você</span>
+  <h2 class="rv">O que você <span class="y">recebe</span></h2>
+  <ul class="get">
+   <li class="rv"><em>📘</em><div><h3>Guia Método Junin do Grau</h3><p>Passo a passo em 4 etapas, fórmula da história e pedidos prontos.</p></div><span class="fmt">PDF</span></li>
+   <li class="rv"><em>🧩</em><div><h3>Skill de desenho animado 3D</h3><p>O arquivo que você anexa no Claude pra ele criar as cenas.</p></div><span class="fmt">Arquivo</span></li>
+   <li class="rv"><em>🎞️</em><div><h3>3 histórias prontas</h3><p>O clipe que virou casa, a ponte que caiu e o refrigerante vendido como remédio.</p></div><span class="fmt">PDF</span></li>
+   <li class="rv bn"><em>📚</em><div><h3><small>BÔNUS</small>10 mil histórias prontas</h3><p>Pra modelar e nunca ficar sem ideia de vídeo.</p></div></li>
+   <li class="rv bn"><em>🧍</em><div><h3><small>BÔNUS</small>3 mil personagens</h3><p>Personagens diferentes pra modelar o seu.</p></div></li>
+   <li class="rv bn"><em>🪝</em><div><h3><small>BÔNUS</small>Banco de 30 ganchos</h3><p>Histórias na fórmula “frase absurda”.</p></div><span class="fmt">PDF</span></li>
+   <li class="rv bn"><em>🔧</em><div><h3><small>BÔNUS</small>Kit de conserto</h3><p>15 pedidos prontos pra corrigir as cenas + checklist.</p></div><span class="fmt">PDF</span></li>
+   <li class="rv bn"><em>🗓️</em><div><h3><small>BÔNUS</small>Ficha do personagem + planner</h3><p>Identidade do canal e organização de 30 dias.</p></div><span class="fmt">PDF</span></li>
   </ul>
+
+  <h3 class="howt rv">Como você <span class="y">recebe</span></h3>
+  <ol class="how">
+   <li class="rv"><b>Pague com Pix copia e cola</b>Copie o código no checkout e cole no app do seu banco.</li>
+   <li class="rv"><b>Receba o acesso no e‑mail</b>Assim que o Pix é aprovado, o acesso chega no e‑mail informado na compra.</li>
+   <li class="rv"><b>Baixe tudo e comece</b>Guia, skill e bônus no mesmo lugar. Se quiser, no checkout dá pra adicionar a entrega também pelo WhatsApp.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="wrap">
+  <span class="eyebrow rv">Antes de comprar</span>
+  <h2 class="rv">O que você <span class="y">precisa</span></h2>
+  <ul class="need">
+   <li class="rv"><div><b>Uma assinatura do Claude.</b> <span>Contratada por você, à parte, direto com a Anthropic.</span></div></li>
+   <li class="rv"><div>Computador com internet.</div></li>
+   <li class="rv"><div>Vontade de contar histórias curtas.</div></li>
+  </ul>
+ </div>
+</section>
+
+<section id="depoimentos">
+ <div class="wrap">
+  <span class="eyebrow rv">Quem já comprou</span>
+  <h2 class="rv">O que estão <span class="y">dizendo</span></h2>
+  <div class="dps rv" id="dps">
+   <figure><img src="img/dp1.webp" width="760" height="1084" loading="lazy" alt="Mensagem de Pedro Henrique mostrando o personagem que criou"></figure>
+   <figure><img src="img/dp5.webp" width="760" height="1127" loading="lazy" alt="Mensagem de Gustavo Almeida mostrando o personagem do canal"></figure>
+   <figure><img src="img/dp3.webp" width="760" height="819" loading="lazy" alt="Mensagem de Matheus Oliveira com uma cena de história"></figure>
+   <figure><img src="img/dp2.webp" width="760" height="718" loading="lazy" alt="Mensagem de Lucas Gabriel agradecendo pelo material"></figure>
+   <figure><img src="img/dp6.webp" width="760" height="628" loading="lazy" alt="Mensagem de Ana Clara sobre as histórias prontas"></figure>
+   <figure><img src="img/dp7.webp" width="760" height="676" loading="lazy" alt="Mensagem de João Victor sobre o kit de conserto"></figure>
+   <figure><img src="img/dp4.webp" width="760" height="676" loading="lazy" alt="Mensagem de Rafael Martins sobre o banco de ganchos"></figure>
+   <figure><img src="img/dp8.webp" width="760" height="718" loading="lazy" alt="Mensagem de Felipe sobre começar um canal sem mostrar o rosto"></figure>
+  </div>
+  <div class="dpnav"><button type="button" id="dpPrev" aria-label="Depoimento anterior">←</button><div class="dots" id="dpDots"></div><button type="button" id="dpNext" aria-label="Próximo depoimento">→</button></div>
  </div>
 </section>
 
 <section class="offer" id="oferta">
  <div class="wrap center">
-  <span class="eyebrow">Garanta o seu acesso</span>
-  <h2>Shorts 3D Academy<br><span class="y">Método Junin do Grau</span></h2>
-  <p class="sub">Guia de produção completo</p>
-  <ul class="inc">
-   <li>Passo a passo em 4 etapas</li>
-   <li>Fórmula de história em 4 partes</li>
+  <span class="eyebrow rv">Garanta o seu acesso</span>
+  <h2 class="rv">Shorts 3D Academy<br><span class="y">Método Junin do Grau</span></h2>
+  <p class="sub rv">Guia + skill + histórias prontas + 5 bônus</p>
+  <ul class="inc rv">
+   <li>Guia passo a passo em 4 etapas</li>
+   <li>Skill de desenho animado 3D</li>
+   <li>Fórmula da história em 4 partes</li>
    <li>3 histórias prontas</li>
-   <li>Como criar seu personagem 3D</li>
-   <li>Como revisar e consertar</li>
   </ul>
-  <div class="bon">
-   <h3>+ 3 BÔNUS GRÁTIS</h3>
+  <div class="bon rv">
+   <h3>+ 5 BÔNUS GRÁTIS</h3>
    <ul>
-    <li><span>Banco de 30 Ganchos “Frase Absurda”<em>30 histórias prontas na fórmula</em></span><span><s>R$ 27</s><i>GRÁTIS</i></span></li>
-    <li><span>Kit de Conserto<em>15 pedidos prontos + checklist</em></span><span><s>R$ 19</s><i>GRÁTIS</i></span></li>
-    <li><span>Ficha do Personagem + Planner de 30 dias<em>Identidade do canal e rotina</em></span><span><s>R$ 17</s><i>GRÁTIS</i></span></li>
+    <li><span>10 mil histórias prontas<em>Pra modelar</em></span><span><s>R$ 37</s><i>GRÁTIS</i></span></li>
+    <li><span>3 mil personagens<em>Pra modelar</em></span><span><s>R$ 27</s><i>GRÁTIS</i></span></li>
+    <li><span>Banco de 30 ganchos<em>Fórmula “frase absurda”</em></span><span><s>R$ 27</s><i>GRÁTIS</i></span></li>
+    <li><span>Kit de conserto<em>15 pedidos + checklist</em></span><span><s>R$ 19</s><i>GRÁTIS</i></span></li>
+    <li><span>Ficha do personagem + planner<em>Identidade e rotina de 30 dias</em></span><span><s>R$ 17</s><i>GRÁTIS</i></span></li>
    </ul>
-   <p class="tot">Valor de referência dos bônus: <s>R$ 63</s> · <b>incluídos na sua compra</b></p>
   </div>
-  <div class="pending">PRÉVIA: defina o link de compra no bloco CONFIG</div>
-  <div class="price" id="priceBox"><span class="big" id="priceTo"></span><span class="by" id="priceBy"></span></div>
-  <a href="#" class="btn" id="buyBtn">Quero criar meus Shorts 3D</a>
-  <p class="deliver">📲 Pix com <b>copia e cola</b> · acesso por <b style="white-space:nowrap">WhatsApp e e‑mail</b> após o pagamento</p>
-  <div class="guar"><div class="s"><b>7</b><span>DIAS</span></div><p><b>Garantia de 7 dias</b>Não gostou? Você pede o reembolso total em até 7 dias a partir da compra.</p></div>
+  <div class="pbox rv">
+   <div class="from">De <s>R$ 38,90</s> por<span class="off">−61%</span></div>
+   <div class="pending">PRÉVIA: defina o link de compra no bloco CONFIG</div>
+   <div class="price" id="priceBox"><span class="big" id="priceTo">R$ 14,90</span><span class="by" id="priceBy">pagamento único · preço promocional</span></div>
+   <a href="#" class="btn" id="buyBtn">Quero criar meus Shorts 3D <span class="arr">→</span></a>
+   <p class="deliver">💳 Pix com <b>copia e cola</b> · ⚡ acesso <b>imediato no e‑mail</b> após a aprovação do pagamento</p>
+  </div>
+  <div class="guar rv"><div class="s"><b>7</b><span>DIAS</span></div><p><b>Garantia de 7 dias</b>Não gostou? Você pede o reembolso total em até 7 dias a partir da compra.</p></div>
   <p class="small" style="margin-top:16px">🔒 Pagamento seguro</p>
  </div>
 </section>
 
 <section>
  <div class="wrap">
-  <h2 class="center">Perguntas <span class="y">frequentes</span></h2>
+  <h2 class="center rv">Perguntas <span class="y">frequentes</span></h2>
   <details><summary>Preciso saber 3D ou editar vídeo?</summary><p>Não. O guia foi feito pra não precisar de Blender nem de programa de edição separado. O Claude monta as cenas, o cenário e os bonecos, e você revisa.</p></details>
   <details><summary>Preciso de uma assinatura do Claude?</summary><p>Sim. Você usa o Claude para criar os vídeos, e a assinatura é contratada por você direto com a Anthropic. Ela não está incluída no valor do guia.</p></details>
+  <details><summary>Dá pra fazer pelo celular?</summary><p>A página e o material abrem no celular, mas a produção dos vídeos é feita no computador, com o Claude.</p></details>
+  <details><summary>Como eu recebo o acesso?</summary><p>Depois que o Pix é aprovado, o acesso chega no e‑mail que você informou na compra. Se não aparecer na caixa de entrada, confira o spam e a aba Promoções. No checkout você também pode adicionar a entrega pelo WhatsApp.</p></details>
+  <details><summary>O que exatamente eu recebo?</summary><p>O guia em PDF, o arquivo da skill pra anexar no Claude, 3 histórias prontas e os 5 bônus: 10 mil histórias, 3 mil personagens, banco de 30 ganchos, kit de conserto e ficha do personagem com planner.</p></details>
+  <details><summary>Quanto tempo leva pra fazer um Short?</summary><p>Depende da história e de quantos ajustes você pedir. O guia mostra como revisar e consertar as cenas pra chegar no resultado mais rápido a cada vídeo.</p></details>
+  <details><summary>Serve pra TikTok e Reels também?</summary><p>Sim. Os vídeos são verticais e curtos, no formato usado por Shorts, TikTok e Reels.</p></details>
+  <details><summary>Preciso aparecer nos vídeos?</summary><p>Não. Quem aparece é o seu personagem 3D.</p></details>
+  <details><summary>Posso usar as histórias prontas do jeito que estão?</summary><p>Elas servem de modelo. O ideal é adaptar com o seu jeito e conferir os fatos antes de publicar.</p></details>
+  <details><summary>O pagamento tem alguma taxa?</summary><p>O valor do produto é R$ 14,90. A plataforma de pagamento pode somar uma pequena taxa de serviço, que aparece no checkout antes de você confirmar.</p></details>
   <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias, a partir da compra, para pedir o reembolso total pela plataforma de pagamento.</p></details>
   <details><summary>Vocês garantem visualizações ou ganhos?</summary><p>Não. O produto ensina o processo de produção. Resultados dependem do seu conteúdo, da sua constância e das regras de cada plataforma.</p></details>
-  <div style="margin-top:30px"><a href="#oferta" class="btn">Quero criar meus Shorts 3D</a></div>
+  <div style="margin-top:30px" class="rv"><a href="#oferta" class="btn">Quero criar meus Shorts 3D <span class="arr">→</span></a></div>
  </div>
 </section>
 
@@ -293,23 +458,56 @@ footer p{margin:5px 0}
  </div>
 </footer>
 
+<div class="sticky" id="sticky">
+ <div class="p"><s>R$ 38,90</s><b>R$ 14,90</b></div>
+ <a href="#oferta" class="btn">Quero meu acesso <span class="arr">→</span></a>
+</div>
+
 <script>
 /* ===== CONFIG ===== */
 const CONFIG={
   CHECKOUT_URL:'https://pay.lowify.com.br/checkout?product_id=UnMi4f',
   PRICE_TO:'R$ 14,90',
-  PRICE_NOTE:'pagamento único'
+  PRICE_NOTE:'pagamento único · preço promocional'
 };
 /* ================== */
 (function(){
  // Todos os botões rolam até a oferta (#oferta). Só o botão da oferta (#buyBtn) vai ao checkout.
- if(!CONFIG.CHECKOUT_URL){document.body.classList.add('is-preview');document.getElementById('previewBar').hidden=false;return;}
- document.getElementById('priceTo').textContent=CONFIG.PRICE_TO;
- document.getElementById('priceBy').textContent=CONFIG.PRICE_NOTE||'';
- const allow=/^(utm_[a-z0-9_]+|fbclid|gclid|ttclid|msclkid|src|sck)$/i;
- const u=new URL(CONFIG.CHECKOUT_URL);
- new URLSearchParams(location.search).forEach((v,k)=>{if(allow.test(k)&&!u.searchParams.has(k))u.searchParams.set(k,v)});
- document.getElementById('buyBtn').href=u.href;
+ if(!CONFIG.CHECKOUT_URL){document.body.classList.add('is-preview');document.getElementById('previewBar').hidden=false;}
+ else{
+  document.getElementById('priceTo').textContent=CONFIG.PRICE_TO;
+  document.getElementById('priceBy').textContent=CONFIG.PRICE_NOTE||'';
+  const allow=/^(utm_[a-z0-9_]+|fbclid|gclid|ttclid|msclkid|src|sck)$/i;
+  const u=new URL(CONFIG.CHECKOUT_URL);
+  new URLSearchParams(location.search).forEach((v,k)=>{if(allow.test(k)&&!u.searchParams.has(k))u.searchParams.set(k,v)});
+  document.getElementById('buyBtn').href=u.href;
+ }
+
+ // animações de entrada
+ const rv=document.querySelectorAll('.rv,.fmbar');
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  rv.forEach(el=>io.observe(el));
+ }else rv.forEach(el=>el.classList.add('in'));
+
+ // barra fixa: aparece depois do topo e some na oferta
+ const st=document.getElementById('sticky'),hero=document.querySelector('.hero'),of=document.getElementById('oferta');
+ let pastHero=false,atOffer=false;
+ const upd=()=>st.classList.toggle('on',pastHero&&!atOffer);
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting;upd()}).observe(hero);
+  new IntersectionObserver(([e])=>{atOffer=e.isIntersecting;upd()},{threshold:.15}).observe(of);
+ }
+
+ // carrossel de depoimentos
+ const tr=document.getElementById('dps'),items=[...tr.children],dots=document.getElementById('dpDots');
+ items.forEach(()=>dots.appendChild(document.createElement('i')));
+ const cur=()=>{const c=tr.scrollLeft+tr.clientWidth/2;let b=0,bd=1e9;items.forEach((it,i)=>{const d=Math.abs(it.offsetLeft+it.offsetWidth/2-c);if(d<bd){bd=d;b=i}});return b};
+ const mark=()=>{const i=cur();[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))};
+ const go=i=>{const it=items[Math.max(0,Math.min(items.length-1,i))];tr.scrollTo({left:it.offsetLeft-(tr.clientWidth-it.offsetWidth)/2,behavior:'smooth'})};
+ document.getElementById('dpPrev').onclick=()=>go(cur()-1);
+ document.getElementById('dpNext').onclick=()=>go(cur()+1);
+ tr.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
 })();
 </script>
 </body>
