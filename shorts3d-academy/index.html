@@ -297,25 +297,27 @@ footer p{max-width:720px;margin:6px auto}
 <script>
 /* ===== CONFIG: preencha aqui ===== */
 const CONFIG={
-  CHECKOUT_URL:'',        // link de compra (ex.: https://pay.exemplo.com/checkout?id=XXXX)
+  CHECKOUT_URL:'https://pay.lowify.com.br/checkout?product_id=UnMi4f',        // link de compra (ex.: https://pay.exemplo.com/checkout?id=XXXX)
   PRICE_FROM:'',          // preço "de" (opcional), ex.: 'R$ 97'
   PRICE_TO:'',            // preço "por", ex.: 'R$ 37'
   PRICE_NOTE:''           // ex.: 'ou 8x de R$ 5,38'
 };
 /* ================================= */
 (function(){
- const ready=CONFIG.CHECKOUT_URL&&CONFIG.PRICE_TO;
+ const ready=!!CONFIG.CHECKOUT_URL;
  if(!ready){document.body.classList.add('is-preview');document.getElementById('previewBar').hidden=false;}
  else{
-  document.getElementById('priceTo').textContent=CONFIG.PRICE_TO;
-  if(CONFIG.PRICE_FROM){document.getElementById('priceFrom').textContent='De '+CONFIG.PRICE_FROM+' por apenas';}
-  document.getElementById('priceBy').textContent=CONFIG.PRICE_NOTE||'';
+  const hasPrice=!!CONFIG.PRICE_TO;
+  if(hasPrice){
+   document.getElementById('priceTo').textContent=CONFIG.PRICE_TO;
+   if(CONFIG.PRICE_FROM){document.getElementById('priceFrom').textContent='De '+CONFIG.PRICE_FROM+' por apenas';}
+   document.getElementById('priceBy').textContent=CONFIG.PRICE_NOTE||'';
+  }else{document.getElementById('priceBox').style.display='none';}
   // encaminha UTMs e identificadores de anúncio para o checkout
   const allow=/^(utm_[a-z0-9_]+|fbclid|gclid|ttclid|msclkid|src|sck)$/i;
   const u=new URL(CONFIG.CHECKOUT_URL);
   new URLSearchParams(location.search).forEach((v,k)=>{if(allow.test(k)&&!u.searchParams.has(k))u.searchParams.set(k,v)});
-  document.querySelectorAll('.js-cta').forEach(a=>{a.href='#oferta'});
-  document.getElementById('buyBtn').href=u.href;
+  document.querySelectorAll('.js-cta').forEach(a=>{a.href=u.href});
  }
  // revelar ao rolar
  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
