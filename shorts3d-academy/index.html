@@ -292,6 +292,24 @@ footer p{margin:5px 0}
 .pop{animation:popin .6s cubic-bezier(.3,1.6,.5,1) var(--p) both,bob 5s ease-in-out calc(var(--p) + .6s) infinite}
 @keyframes popin{from{opacity:0;transform:scale(.4)}}
 
+
+/* reescrita de copy */
+.hero h1.h1a{font-size:clamp(25px,7.1vw,42px);line-height:1.1;margin:14px 0 12px}
+.hero .lead{font-size:15.5px;margin-bottom:14px}
+.hb li{font-size:14.5px}
+.hb{list-style:none;text-align:left;max-width:470px;margin:0 auto 18px;display:grid;gap:10px}
+.hb li{display:flex;gap:10px;font-size:15.5px;line-height:1.4}
+.hb svg{flex:none;width:22px;height:22px;margin-top:1px}
+.hb b{font-weight:700}
+.seclinks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:14.5px;color:var(--mut)}
+.seclinks a{color:var(--blue2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.scarce{margin-top:12px;font-size:13.5px;font-weight:700;color:var(--red2);background:#fff;border-radius:10px;padding:8px 12px;display:inline-block}
+.obj{list-style:none}
+.obj li{background:var(--paper);border-radius:14px;padding:14px 16px;margin:10px 0;font-size:15.5px;color:var(--mut)}
+.obj b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.no50 .scarce{display:none}
+@media(min-width:960px){.hb{margin-left:0}.seclinks{justify-content:flex-start}.hero h1.h1a{font-size:clamp(32px,3.4vw,48px)}}
+
 /* animações de entrada */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
@@ -323,14 +341,21 @@ footer p{margin:5px 0}
  <div class="hin">
   <div class="htxt">
    <span class="pill rv"><i class="nw">Novo</i>Método Junin do Grau</span>
-   <h1 class="h1a"><span class="w" style="--i:0">Crie</span> <span class="w" style="--i:1">Shorts</span> <span class="w" style="--i:2">animados</span> <span class="w" style="--i:3">em</span> <span class="w" style="--i:4"><span class="r td">3D</span></span> <span class="w" style="--i:5">com</span> <span class="w" style="--i:6"><span class="hl">IA</span></span></h1>
-   <p class="lead rv" style="--d:.4s">Sem Blender e sem saber 3D. Com o Claude, um pedido pronto vira o Short inteiro. Sem ele, o guia ensina a fazer <b>de graça</b>, com ferramentas gratuitas.</p>
+   <h1 class="h1a"><span class="w" style="--i:0">Crie</span> <span class="w" style="--i:1">Shorts</span> <span class="w" style="--i:2"><span class="r td">3D</span></span> <span class="w" style="--i:3">animados</span> <span class="w" style="--i:4">com</span> <span class="w" style="--i:5"><span class="hl">IA</span></span> <span class="w" style="--i:6">em</span> <span class="w" style="--i:7">4</span> <span class="w" style="--i:8">passos&nbsp;—</span> <span class="w" style="--i:9">sem</span> <span class="w" style="--i:10">Blender,</span> <span class="w" style="--i:11">sem</span> <span class="w" style="--i:12">saber</span> <span class="w" style="--i:13">3D</span> <span class="w" style="--i:14">e</span> <span class="w" style="--i:15">sem</span> <span class="w" style="--i:16">aparecer</span> <span class="w" style="--i:17">no</span> <span class="w" style="--i:18">vídeo.</span></h1>
+   <p class="lead rv" style="--d:.4s">Cole um pedido no Claude: ele divide em cenas, monta o cenário e cria os bonecos. Você só confere e conserta. Sem o Claude, a rota grátis do guia faz o mesmo com <b>ferramentas gratuitas</b>.</p>
+   <ul class="hb rv" style="--d:.45s">
+    <li><svg><use href="#ck"/></svg><span><b>Seu personagem 3D próprio</b>, de frente, de lado e de costas, igual em todos os vídeos.</span></li>
+    <li><svg><use href="#ck"/></svg><span><b>Histórias prontas na fórmula que prende</b> do segundo 0 ao 20: frase absurda, alguém duvida, virada, final irônico.</span></li>
+    <li><svg><use href="#ck"/></svg><span><b>Sem Blender, sem timeline, sem aparecer.</b> Só internet e vontade de contar história curta.</span></li>
+   </ul>
    <a href="#oferta" class="btn rv pulse" style="--d:.5s">Quero criar meus Shorts 3D <svg><use href="#ar"/></svg></a>
+   <p class="seclinks rv" style="--d:.55s"><a href="#recebe">Ver o que está incluso</a><span>·</span><a href="#faq">Ainda tenho dúvidas</a></p>
    <div class="trust rv" style="--d:.6s">
     <span><svg><use href="#ok"/></svg>Acesso <b>imediato</b> no e‑mail</span>
     <span><svg><use href="#ok"/></svg><b>7 dias</b> de garantia</span>
     <span><svg><use href="#ok"/></svg>Pix <b>copia e cola</b></span>
    </div>
+   <p class="scarce rv" style="--d:.7s" data-b50>Primeiros 50 compradores levam de bônus o pacote com 60 pedidos por nicho.</p>
   </div>
   <div class="stage rv" style="--d:.15s" aria-hidden="true">
    <div class="sunb"></div><div class="cloud"></div><div class="cloud c2"></div>
@@ -353,12 +378,13 @@ footer p{margin:5px 0}
 
 <section class="s-cream">
  <div class="wrap">
-  <span class="lbl r rv">Para quem é</span>
-  <h2 class="rv">É pra você que…</h2>
+  <span class="lbl r rv">Você já passou por isso?</span>
+  <h2 class="rv">Você vê um Short 3D e pensa: “quero fazer isso”</h2>
+  <p class="rv">Abre o Blender, assiste três tutoriais e desiste na modelagem. Ou procura um curso longo que nunca termina.</p>
+  <p class="rv"><b>O Método Junin do Grau pula a parte difícil.</b> Você não aprende 3D: você pede. O Claude monta a cena, o cenário e os bonecos. Você confere, conserta e posta.</p>
   <ul class="checks">
    <li class="rv"><svg><use href="#ck"/></svg>Quer criar Shorts animados e não sabe nada de 3D</li>
-   <li class="rv"><svg><use href="#ck"/></svg>Quer ter um canal sem precisar mostrar o rosto</li>
-   <li class="rv"><svg><use href="#ck"/></svg>Quer um personagem próprio, com cara de canal</li>
+   <li class="rv"><svg><use href="#ck"/></svg>Quer um canal sem precisar mostrar o rosto</li>
    <li class="rv"><svg><use href="#ck"/></svg>Prefere um passo a passo pronto, pra copiar e colar</li>
   </ul>
  </div>
@@ -424,7 +450,7 @@ footer p{margin:5px 0}
   <ol class="how">
    <li class="rv"><b>Pague com Pix copia e cola</b>Copie o código no checkout e cole no app do seu banco.</li>
    <li class="rv"><b>Receba o acesso no e‑mail</b>Assim que o Pix é aprovado, o acesso chega no e‑mail informado na compra.</li>
-   <li class="rv"><b>Baixe tudo e comece</b>Guia, skill e bônus no mesmo lugar. Se quiser, no checkout dá pra adicionar a entrega também pelo WhatsApp.</li>
+   <li class="rv"><b>Baixe tudo e comece</b>Guia, skill e bônus no mesmo lugar.</li>
   </ol>
  </div>
 </section>
@@ -432,11 +458,14 @@ footer p{margin:5px 0}
 <section class="s-sky">
  <div class="wrap">
   <span class="lbl rv">Antes de comprar</span>
-  <h2 class="rv">Dois caminhos, você escolhe</h2>
-  <ul class="need">
-   <li class="rv"><b>Com o Claude:</b> <span>o caminho mais rápido. A assinatura é contratada por você, à parte, direto com a Anthropic.</span></li>
-   <li class="rv"><b>De graça:</b> <span>contas grátis nas ferramentas do guia. Funciona bem, mas tem limite de uso por dia e leva mais tempo.</span></li>
-   <li class="rv"><b>Nos dois casos:</b> <span>computador com internet e vontade de contar histórias curtas.</span></li>
+  <h2 class="rv">O que passa pela sua cabeça</h2>
+  <ul class="obj">
+   <li class="rv"><b>“Não sei se vou aprender.”</b>São 4 passos: anexa o arquivo, escolhe a história, cola o pedido e confere. Se você sabe colar texto no chat, consegue fazer.</li>
+   <li class="rv"><b>“É muito difícil criar esses vídeos.”</b>O trabalho pesado é da ferramenta. Você não mexe em timeline, não faz animação quadro a quadro e não modela nada. Você pede e revisa.</li>
+   <li class="rv"><b>“Preciso pagar o Claude?”</b>Com o Claude o caminho é mais rápido, mas a assinatura é contratada por você, à parte, direto com a Anthropic. Sem ele, o guia traz a rota grátis, com 20 ferramentas gratuitas. Nela os limites de uso são diários e o processo leva mais tempo.</li>
+   <li class="rv"><b>“Vou viralizar ou ganhar dinheiro com isso?”</b>Não garantimos visualizações nem ganhos. O guia ensina o processo de criar o Short com personagem próprio e histórias prontas. O resto depende do seu conteúdo e da sua constância.</li>
+   <li class="rv"><b>“É golpe?”</b>Pagamento por Pix copia e cola, acesso no e‑mail depois da aprovação e 7 dias de garantia. Se não gostar, você pede o reembolso total pela plataforma de pagamento.</li>
+   <li class="rv"><b>“Tem de graça no YouTube. Por que pagar?”</b>Tem, e pode ajudar. Aqui você recebe o caminho já organizado: skill, pedidos, histórias, kit de conserto e a rota grátis, num lugar só. O conteúdo solto custa mais do seu tempo.</li>
   </ul>
  </div>
 </section>
@@ -504,22 +533,22 @@ footer p{margin:5px 0}
  </div>
 </section>
 
-<section class="s-cream">
+<section class="s-cream" id="faq">
  <div class="wrap">
   <h2 class="center rv">Perguntas frequentes</h2>
   <div class="faq rv">
   <details><summary>Preciso saber 3D ou editar vídeo?</summary><p>Não. Com o Claude, ele monta as cenas, o cenário e os bonecos, e você revisa. Na rota grátis, as ferramentas de IA geram as cenas e o guia mostra como juntar tudo no CapCut, passo a passo.</p></details>
   <details><summary>Preciso de uma assinatura do Claude?</summary><p>Não é obrigatório. Com o Claude (assinatura contratada por você, à parte, direto com a Anthropic) é o caminho mais rápido. Sem ele, o guia ensina a rota grátis com ferramentas gratuitas.</p></details>
   <details><summary>Dá pra fazer de graça mesmo?</summary><p>Dá. As ferramentas grátis têm limite de créditos por dia, e algumas colocam marca d'água ou geram em resolução menor. Os vídeos podem ficar bons, mas a produção leva mais tempo que com o Claude. O guia mostra quais ferramentas usar e como dividir o trabalho na semana. Os planos grátis mudam com frequência, então confira o limite atual de cada uma.</p></details>
-  <details><summary>Dá pra fazer pelo celular?</summary><p>O material abre no celular. A produção funciona melhor no computador, mas algumas ferramentas grátis do guia também funcionam pelo celular.</p></details>
-  <details><summary>Como eu recebo o acesso?</summary><p>Depois que o Pix é aprovado, o acesso chega no e‑mail que você informou na compra. Se não aparecer na caixa de entrada, confira o spam e a aba Promoções. No checkout você também pode adicionar a entrega pelo WhatsApp.</p></details>
+  <details><summary>Dá pra fazer pelo celular?</summary><p>O ideal é o computador, mas dá pra começar pelo celular: o guia traz ferramentas da rota grátis que têm app, como Gemini, CapCut, Dreamina, PixVerse e Kling.</p></details>
+  <details><summary>Como eu recebo o acesso?</summary><p>Depois que o Pix é aprovado, o acesso chega no e‑mail que você informou na compra. Se não aparecer na caixa de entrada, confira o spam e a aba Promoções.</p></details>
   <details><summary>O que exatamente eu recebo?</summary><p>O guia completo em PDF (método com o Claude e rota grátis com 20 ferramentas), o arquivo da skill pra anexar no Claude, 3 histórias prontas e os bônus: 10 mil histórias, 3 mil personagens, banco de 30 ganchos, kit de conserto e ficha do personagem com planner<span data-b50>, além dos pedidos por nicho para os primeiros 50 compradores</span>.</p></details>
   <details data-b50><summary>Como funciona o bônus dos primeiros 50?</summary><p>Os pedidos por nicho vão só para as primeiras 50 compras. Quando acabar, o bônus sai da página.</p></details>
   <details><summary>Quanto tempo leva pra fazer um Short?</summary><p>Depende da história e de quantos ajustes você pedir. O guia mostra como revisar e consertar as cenas pra chegar no resultado mais rápido a cada vídeo.</p></details>
   <details><summary>Serve pra TikTok e Reels também?</summary><p>Sim. Os vídeos são verticais e curtos, no formato usado por Shorts, TikTok e Reels.</p></details>
   <details><summary>Preciso aparecer nos vídeos?</summary><p>Não. Quem aparece é o seu personagem 3D.</p></details>
   <details><summary>Posso usar as histórias prontas do jeito que estão?</summary><p>Elas servem de modelo. O ideal é adaptar com o seu jeito e conferir os fatos antes de publicar.</p></details>
-  <details><summary>O pagamento tem alguma taxa?</summary><p>O valor do produto é R$ 14,90. A plataforma de pagamento pode somar uma pequena taxa de serviço, que aparece no checkout antes de você confirmar.</p></details>
+  <details><summary>O valor é só esse mesmo?</summary><p>O valor do produto é R$ 14,90, pagamento único. O total final aparece no checkout antes de você confirmar o pagamento.</p></details>
   <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias, a partir da compra, para pedir o reembolso total pela plataforma de pagamento.</p></details>
   <details><summary>Vocês garantem visualizações ou ganhos?</summary><p>Não. O produto ensina o processo de produção. Resultados dependem do seu conteúdo, da sua constância e das regras de cada plataforma.</p></details>
   </div>
