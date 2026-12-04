@@ -184,18 +184,13 @@ h2{font-size:24px;line-height:1.2;margin-bottom:16px;text-wrap:balance}
 
 /* depoimentos: scroll infinito */
 .dpsec{padding-bottom:6px}
-.marq{position:relative;padding:8px 20px 24px;max-width:600px;margin:0 auto}
-.track{display:flex;flex-direction:column;gap:20px;width:100%}
-.track figure{position:relative;width:100%}
-.track figure img{width:100%;border-radius:18px;background:#000;box-shadow:0 0 0 4px #fff,0 14px 28px #14213d26}
+.marq{position:relative;overflow:hidden;padding:10px 0 44px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:18px;width:max-content;align-items:flex-start;animation:mq 70s linear infinite}
+.marq:hover .track,.marq:active .track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
-@media(min-width:960px){
- .marq{max-width:none;overflow:hidden;padding:10px 0 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
- .track{flex-direction:row;gap:18px;width:max-content;align-items:flex-start;animation:mq 70s linear infinite}
- .marq:hover .track{animation-play-state:paused}
- .track figure{flex:none;width:300px}
- .track figure::after{content:"";position:absolute;left:10%;right:10%;bottom:-26px;height:18px;border-radius:50%;background:radial-gradient(closest-side,#14213d40,transparent);filter:blur(2px)}
-}
+.track figure{position:relative;flex:none;width:clamp(240px,70vw,300px)}
+.track figure img{width:100%;border-radius:18px;background:#000;box-shadow:0 0 0 4px #fff,0 14px 24px #14213d33}
+.track figure::after{content:"";position:absolute;left:8%;right:8%;bottom:-30px;height:20px;border-radius:50%;background:radial-gradient(closest-side,#14213d55,transparent);filter:blur(3px)}
 
 /* X com letreiro (oculto no mobile: causava corte de tela) */
 @media (max-width:768px){.xcross{display:none}}
@@ -571,20 +566,11 @@ footer{padding-bottom:96px}
  <div class="wrap">
   <h2 class="center rv">Perguntas frequentes</h2>
   <div class="faq rv">
-  <details><summary>Preciso saber 3D ou editar vídeo?</summary><p>Não. Com o Claude, ele monta as cenas, o cenário e os bonecos, e você revisa. Na rota grátis, as ferramentas de IA geram as cenas e o guia mostra como juntar tudo no CapCut, passo a passo.</p></details>
-  <details><summary>Preciso de uma assinatura do Claude?</summary><p>Não é obrigatório. Com o Claude (assinatura contratada por você, à parte, direto com a Anthropic) é o caminho mais rápido. Sem ele, o guia ensina a rota grátis com ferramentas gratuitas.</p></details>
-  <details><summary>Dá pra fazer de graça mesmo?</summary><p>Dá. As ferramentas grátis têm limite de créditos por dia, e algumas colocam marca d'água ou geram em resolução menor. Os vídeos podem ficar bons, mas a produção leva mais tempo que com o Claude. O guia mostra quais ferramentas usar e como dividir o trabalho na semana. Os planos grátis mudam com frequência, então confira o limite atual de cada uma.</p></details>
-  <details><summary>Dá pra fazer pelo celular?</summary><p>O ideal é o computador, mas dá pra começar pelo celular: o guia traz ferramentas da rota grátis que têm app, como Gemini, CapCut, Dreamina, PixVerse e Kling.</p></details>
-  <details><summary>Como eu recebo o acesso?</summary><p>Depois que o Pix é aprovado, o acesso chega no e‑mail que você informou na compra. Se não aparecer na caixa de entrada, confira o spam e a aba Promoções.</p></details>
-  <details><summary>O que exatamente eu recebo?</summary><p>O guia completo em PDF (método com o Claude e rota grátis com 20 ferramentas), o arquivo da skill pra anexar no Claude, 3 histórias prontas e os bônus: 10 mil histórias, 3 mil personagens, banco de 30 ganchos, kit de conserto e ficha do personagem com planner<span data-b50>, além dos pedidos por nicho para os primeiros 50 compradores</span>.</p></details>
-  <details data-b50><summary>Como funciona o bônus dos primeiros 50?</summary><p>Os pedidos por nicho vão só para as primeiras 50 compras. Quando acabar, o bônus sai da página.</p></details>
-  <details><summary>Quanto tempo leva pra fazer um Short?</summary><p>Depende da história e de quantos ajustes você pedir. O guia mostra como revisar e consertar as cenas pra chegar no resultado mais rápido a cada vídeo.</p></details>
-  <details><summary>Serve pra TikTok e Reels também?</summary><p>Sim. Os vídeos são verticais e curtos, no formato usado por Shorts, TikTok e Reels.</p></details>
-  <details><summary>Preciso aparecer nos vídeos?</summary><p>Não. Quem aparece é o seu personagem 3D.</p></details>
-  <details><summary>Posso usar as histórias prontas do jeito que estão?</summary><p>Elas servem de modelo. O ideal é adaptar com o seu jeito e conferir os fatos antes de publicar.</p></details>
-  <details><summary>O valor é só esse mesmo?</summary><p>O valor do produto é R$ 14,90, pagamento único. O total final aparece no checkout antes de você confirmar o pagamento.</p></details>
-  <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias, a partir da compra, para pedir o reembolso total pela plataforma de pagamento.</p></details>
-  <details><summary>Vocês garantem visualizações ou ganhos?</summary><p>Não. O produto ensina o processo de produção. Resultados dependem do seu conteúdo, da sua constância e das regras de cada plataforma.</p></details>
+  <details><summary>Preciso saber 3D ou editar vídeo?</summary><p>Não. Com o Claude, ele monta as cenas, o cenário e os bonecos, e você revisa. Na rota grátis, as ferramentas de IA geram as cenas e o guia mostra como juntar tudo, passo a passo.</p></details>
+  <details><summary>Preciso pagar o Claude?</summary><p>Não é obrigatório. Com o Claude (assinatura à parte, direto com a Anthropic) é o caminho mais rápido. Sem ele, o guia traz a rota grátis com 20 ferramentas gratuitas, que têm limite de uso por dia.</p></details>
+  <details><summary>Dá pra fazer pelo celular?</summary><p>O ideal é o computador, mas dá pra começar pelo celular: a rota grátis usa ferramentas com app, como Gemini, CapCut, Dreamina, PixVerse e Kling.</p></details>
+  <details><summary>Como recebo o acesso?</summary><p>Depois que o Pix é aprovado, o acesso chega no e‑mail que você informou na compra. Se não aparecer, confira o spam e a aba Promoções.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias, a partir da compra, para pedir o reembolso total pela plataforma de pagamento. O produto ensina o processo e não garante visualizações nem ganhos.</p></details>
   </div>
   <div style="margin-top:28px" class="rv"><a href="#oferta" class="btn">Quero criar meus Shorts 3D <svg><use href="#ar"/></svg></a></div>
  </div>
@@ -655,9 +641,9 @@ const CONFIG={
  };
  fitOffer();addEventListener('resize',fitOffer);addEventListener('orientationchange',fitOffer);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitOffer);
- // depoimentos: carrossel infinito só no desktop; no celular é uma coluna
+ // depoimentos: duplica a fila para o scroll infinito
  const tr=document.getElementById('track');
- if(matchMedia('(min-width:960px)').matches)[...tr.children].forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';tr.appendChild(c)});
+ [...tr.children].forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';tr.appendChild(c)});
 
  // X: faixas de um canto ao outro com letreiro
  const x=document.getElementById('xcross');
