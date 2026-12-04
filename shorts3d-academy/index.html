@@ -321,6 +321,36 @@ footer p{margin:5px 0}
 
 .pbox .btn{font-size:18px;padding:16px 10px}
 .pbox .btn svg{display:none}
+
+/* oferta: cabe inteira na tela do celular, sem rolar */
+.incl{margin-top:16px;font-size:16px;color:var(--mut)}
+.incl b{color:var(--ink)}
+@media (max-width:768px){
+ .offer{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:12px 0}
+ .offer .wrap{padding:0 14px}
+ .card{padding:14px 14px 12px;border-radius:18px}
+ .card .tp .lbl{margin-bottom:6px;font-size:11px;padding:3px 9px}
+ .card h2{font-size:22px;margin:0}
+ .card .sub{display:none}
+ .incl{margin:6px 0 0;font-size:13.5px;line-height:1.4;text-align:center}
+ .bon{margin-top:10px;padding-top:8px}
+ .bon h3{font-size:16px;margin-bottom:2px}
+ .bon li{font-size:14px;padding:5px 0;line-height:1.3}
+ .bon li.lim{padding:6px 10px;margin:4px -4px}
+ .bon li.lim small{display:inline-block;margin:0 0 0 6px;font-size:10px;vertical-align:1px}
+ .pbox{margin-top:10px;padding:10px 12px 12px;border-radius:14px}
+ .pbox .from{font-size:13.5px}
+ .price{margin:2px 0 8px}
+ .price .big{font-size:44px}
+ .price .by{font-size:12px;margin-top:2px}
+ .pbox .btn{min-height:48px;padding:12px 10px}
+ .deliver{font-size:12px;margin-top:8px;line-height:1.35}
+ .guar{margin-top:10px;gap:10px}
+ .guar .s{width:44px;height:44px}.guar .s b{font-size:18px}.guar .s span{font-size:8px}
+ .guar p{font-size:12px;line-height:1.35}.guar p b{font-size:13.5px}
+ .secure{display:none}
+}
+
 /* botão fixo no rodapé */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(10px);border-top:3px solid var(--blue);transform:translateY(110%);transition:transform .35s var(--ease)}
 .sticky.on{transform:none}
@@ -512,13 +542,7 @@ footer{padding-bottom:96px}
     <h2>Shorts 3D Academy</h2>
     <p class="sub">Método Junin do Grau · guia, skill e bônus</p>
    </div>
-   <ul class="inc">
-    <li><svg><use href="#ck"/></svg>Guia completo: método com o Claude</li>
-    <li><svg><use href="#ck"/></svg>Rota grátis com tutorial de 20 ferramentas</li>
-    <li><svg><use href="#ck"/></svg>Skill de desenho animado 3D</li>
-    <li><svg><use href="#ck"/></svg>Fórmula da história em 4 partes</li>
-    <li><svg><use href="#ck"/></svg>3 histórias prontas</li>
-   </ul>
+   <p class="incl"><b>Inclui:</b> guia completo, skill de desenho 3D e 3 histórias prontas.</p>
    <div class="bon">
     <h3>Bônus <i>grátis</i></h3>
     <ul>
@@ -619,6 +643,18 @@ const CONFIG={
   new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting;upd()}).observe(hero);
   new IntersectionObserver(([e])=>{atOffer=e.isIntersecting;upd()},{threshold:.15}).observe(of);
  }
+
+ // oferta: ajusta o card à altura da tela do celular para caber sem rolar
+ const card=document.querySelector('.offer .card');
+ const fitOffer=()=>{
+  card.style.zoom='';
+  if(!matchMedia('(max-width:768px)').matches)return;
+  const vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
+  const avail=vh-24,h=card.getBoundingClientRect().height;
+  if(h>avail)card.style.zoom=Math.max(.5,avail/h).toFixed(3);
+ };
+ fitOffer();addEventListener('resize',fitOffer);addEventListener('orientationchange',fitOffer);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitOffer);
  // depoimentos: carrossel infinito só no desktop; no celular é uma coluna
  const tr=document.getElementById('track');
  if(matchMedia('(min-width:960px)').matches)[...tr.children].forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';tr.appendChild(c)});
